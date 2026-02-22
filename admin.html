@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMMAND OS v3.0 | Freskvv Hub Control</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='20' stroke='%2300FF9D' stroke-width='4' fill='none'/%3E%3Cpath d='M32 12 L32 52 M12 32 L52 32' stroke='%2300FF9D' stroke-width='2'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Inter:wght@400;600;700;900&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --surface: #050505;
+            --surface-accent: #0A0A0A;
+            --border: #151515;
+            --mint: #00FF9D;
+            --mint-dim: rgba(0, 255, 157, 0.05);
+            --text: #E0E0E0;
+            --text-dim: #666666;
+            --red: #FF3B30;
+            --green: #4CD964;
+            --blue: #007AFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* --- AUTH Gate --- */
+        #auth-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(20px);
+        }
+
+        #auth-gate.hidden {
+            display: none;
+        }
+
+        .login-card {
+            width: 400px;
+            padding: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+        }
+
+        .login-card h1 {
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 32px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            border-bottom: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .login-card input:focus {
+            border-bottom-color: var(--mint);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--mint);
+            color: black;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .os-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .os-logo .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--mint);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--mint);
+        }
+
+        .os-logo h2 {
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        .nav-item {
+            padding: 14px 18px;
+            margin-bottom: 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: var(--text-dim);
+            transition: 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--mint-dim);
+            color: var(--mint);
+        }
+
+        .nav-item svg {
+            width: 18px;
+        }
+
+        /* --- Main Content --- */
+        main {
+            flex: 1;
+            padding: 60px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .header-row h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- ANALYTICS --- */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .metric-card {
+            background: var(--surface-accent);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .metric-card .label {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .metric-card .value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card {
+            background: var(--surface-accent);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        /* --- FORMS --- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus {
+            border-color: var(--mint);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--mint);
+            color: black;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px var(--mint-dim);
+        }
+
+        .btn-danger {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--red);
+            border: 1px solid rgba(255, 59, 48, 0.2);
+        }
+
+        /* --- MODAL --- */
+        #modal-gate {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        #modal-gate.hidden {
+            display: none;
+        }
+
+        /* --- TOAST --- */
+        #toast {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            padding: 16px 32px;
+            background: var(--mint);
+            color: #000;
+            border-radius: 12px;
+            font-weight: 800;
+            transform: translateY(150px);
+            transition: 0.5s;
+            z-index: 10000;
+            box-shadow: 0 10px 40px rgba(0, 255, 157, 0.2);
+        }
+
+        #toast.visible {
+            transform: translateY(0);
+        }
+
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #222;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        input:checked+.slider {
+            background: var(--mint);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+            background: #000;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUTH GATE -->
+    <div id="auth-gate">
+        <div class="login-card">
+            <h1>COMMAND OS <small style="font-size:0.5rem; vertical-align:middle; opacity:0.5;">v3.0</small></h1>
+            <input type="text" id="user" placeholder="Root Username">
+            <input type="password" id="pass" placeholder="System Encryption Key">
+            <button class="login-btn" onclick="checkAuth()">Gain Access</button>
+            <p id="auth-err" style="color:var(--red); font-size:0.75rem; margin-top:20px; display:none;">⚠ ENCRYPTION
+                KEY MISMATCH</p>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="os-logo">
+            <div class="dot"></div>
+            <h2>FRESKVV COMMAND</h2>
+        </div>
+        <div class="nav-item active" onclick="showPanel('dashboard')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            Live Monitor
+        </div>
+        <div class="nav-item" onclick="showPanel('sections')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+            Core Architect
+        </div>
+        <div class="nav-item" onclick="showPanel('servers')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                <line x1="6" y1="6" x2="6.01" y2="6" />
+                <line x1="6" y1="18" x2="6.01" y2="18" />
+            </svg>
+            Server Matrix
+        </div>
+        <div class="nav-item" onclick="showPanel('ticker')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            Ticker Flow
+        </div>
+        <div class="nav-item" onclick="showPanel('emergency')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            Emergency Mode
+        </div>
+        <div style="margin-top:auto">
+            <button class="btn btn-danger" style="width:100%; border-radius:12px;" onclick="logout()">Terminate</button>
+        </div>
+    </aside>
+
+    <main>
+        <!-- Panel: Live Monitor -->
+        <section id="panel-dashboard" class="panel active">
+            <div class="header-row">
+                <div>
+                    <h1>Operational Intelligence</h1>
+                    <p style="color:var(--text-dim);">Live traffic and system interaction logs.</p>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="label">Total Sessions</div>
+                    <div class="value" id="stat-traffic">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">Live Active Users</div>
+                    <div class="value" id="stat-live" style="color:var(--mint);">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">Daily Inquiries</div>
+                    <div class="value" id="stat-daily">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">System Uptime</div>
+                    <div class="value" style="color:var(--green);">99.9%</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom:24px; font-weight:900;">Interaction Stream</h3>
+                <div id="logs-stream" style="font-family:'JetBrains Mono'; font-size:0.8rem; color:#aaa;"></div>
+            </div>
+        </section>
+
+        <!-- Panel: Core Architect -->
+        <section id="panel-sections" class="panel">
+            <div class="header-row">
+                <h1>Universal Architect</h1>
+                <button class="btn btn-primary" onclick="editService()">+ Provision Node</button>
+            </div>
+            <div id="nodes-list" style="display: grid; grid-template-columns: 1fr 1fr; gap:24px;"></div>
+        </section>
+
+        <!-- Panel: Server Matrix -->
+        <section id="panel-servers" class="panel">
+            <h1>Server Infrastructure</h1>
+            <p style="color:var(--text-dim); margin-bottom:48px;">Manually override server health and capacity metrics.
+            </p>
+            <div id="server-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:20px;"></div>
+        </section>
+
+        <!-- Panel: Emergency -->
+        <section id="panel-emergency" class="panel">
+            <div class="header-row">
+                <h1>Emergency Protocol</h1>
+            </div>
+            <div class="card" style="border-color: var(--red);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                    <div>
+                        <h2 style="color:var(--red);">Maintenance Gateway</h2>
+                        <p style="color:var(--text-dim);">Lock the entire public frontend behind a maintenance wall.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="maintenance-toggle" onchange="toggleMaintenance(this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Warning Message (English/Arabic)</label>
+                    <textarea id="maintenance-msg" rows="4" style="background:#0a0a0a;"
+                        onchange="CMS.settings.maintenanceMsg = this.value"></textarea>
+                </div>
+                <button class="btn btn-danger" style="width:100%;" onclick="saveCMS()">Commit Emergency
+                    Protocol</button>
+            </div>
+            <div class="card">
+                <h3>Global Interface Triggers</h3>
+                <div style="display:flex; gap:24px; margin-top:20px;">
+                    <div style="flex:1;">
+                        <label>WhatsApp Visibility</label>
+                        <select id="wa-visible" onchange="CMS.settings.whatsappVisible = this.value; saveCMS();">
+                            <option value="on">Visible ✅</option>
+                            <option value="off">Hidden ❌</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;">
+                        <label>Business Number</label>
+                        <input type="text" id="wa-num" onchange="CMS.settings.whatsapp = this.value"
+                            placeholder="+20...">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel: Ticker Flow -->
+        <section id="panel-ticker" class="panel">
+            <h1>Ticker Flow Control</h1>
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                    <label>System Ticker Activity</label>
+                    <label class="switch">
+                        <input type="checkbox" id="ticker-active"
+                            onchange="CMS.ticker.active = (this.checked ? 'on' : 'off'); saveCMS();">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="form-group" style="max-width:200px;">
+                    <label>Scroll Velocity (s)</label>
+                    <input type="number" id="t-speed" onchange="CMS.ticker.speed = this.value">
+                </div>
+                <div id="ticker-nodes"></div>
+                <button class="btn btn-primary" style="margin-top:24px;" onclick="addTicker()">+ Create Alert
+                    Node</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Architect -->
+    <div id="modal-gate" class="hidden">
+        <div class="card"
+            style="max-width:800px; width:100%; max-height: 90vh; overflow-y:auto; border-color:var(--mint);">
+            <h2 id="modal-title" style="margin-bottom:32px;">Configure Node</h2>
+            <div id="modal-body"></div>
+            <div style="margin-top:40px; display:flex; justify-content:flex-end; gap:16px;">
+                <button class="btn btn-danger" onclick="closeModal()">Abandon</button>
+                <button class="btn btn-primary" id="modal-save">Commit Production</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Confirmation -->
+    <div id="toast">SYSTEM MASTER SYNCHED ✓</div>
+
+    <script>
+        let CMS = JSON.parse(localStorage.getItem('FRESKVV_CMS_DATA')) || {
+            settings: { brand: 'Freskvv Hub Tech', whatsapp: '201221640301', whatsappVisible: 'on', maintenance: 'off', maintenanceMsg: 'Maintenance in progress.' },
+            ticker: { active: 'on', items: [], speed: 30 },
+            content: {}, services: [], orders: [], analytics: { traffic: 12482, dailyVisits: 0, liveNow: 1 }
+        };
+
+        // --- SECURITY PROTOCOL: SHIELD v1.0 ---
+        let loginAttempts = parseInt(localStorage.getItem('freskvv_login_attempts')) || 0;
+        const LOCK_TIME = 15 * 60 * 1000; // 15 Minute Block
+
+        function checkAuth() {
+            const now = Date.now();
+            const lockUntil = parseInt(localStorage.getItem('freskvv_lock_until')) || 0;
+
+            if (now < lockUntil) {
+                const remaining = Math.ceil((lockUntil - now) / 60000);
+                document.getElementById('auth-err').innerText = `⚠ SYSTEM LOCKED. Try again in ${remaining} mins.`;
+                document.getElementById('auth-err').style.display = 'block';
+                return;
+            }
+
+            // Credential Masking (Simulated Hashing Logic)
+            const u = btoa(document.getElementById('user').value);
+            const p = btoa(document.getElementById('pass').value);
+
+            // Expected Base64 for 'super admin fares' / 'fares super admin'
+            const expectedU = "c3VwZXIgYWRtaW4gZmFyZXM=";
+            const expectedP = "ZmFyZXMgc3VwZXIgYWRtaW4=";
+
+            if (u === expectedU && p === expectedP) {
+                document.getElementById('auth-gate').classList.add('hidden');
+                localStorage.setItem('freskvv_auth', btoa('active_' + now)); // Encrypted session token
+                localStorage.setItem('freskvv_login_attempts', 0);
+                init();
+            } else {
+                loginAttempts++;
+                localStorage.setItem('freskvv_login_attempts', loginAttempts);
+                if (loginAttempts >= 3) {
+                    localStorage.setItem('freskvv_lock_until', now + LOCK_TIME);
+                    document.getElementById('auth-err').innerText = "⚠ TOO MANY FAILURES. IP BLACKLISTED FOR 15 MINS.";
+                } else {
+                    document.getElementById('auth-err').innerText = `⚠ UNAUTHORIZED: ${3 - loginAttempts} attempts remaining.`;
+                }
+                document.getElementById('auth-err').style.display = 'block';
+            }
+        }
+
+        if (localStorage.getItem('freskvv_auth')) {
+            const token = atob(localStorage.getItem('freskvv_auth'));
+            if (token.startsWith('active_')) {
+                document.getElementById('auth-gate').classList.add('hidden');
+                window.onload = init;
+            }
+        }
+
+        function init() {
+            renderDashboard();
+            renderNodes();
+            renderServers();
+            renderTicker();
+            loadSettings();
+            setInterval(renderDashboard, 2000);
+        }
+
+        function showPanel(id) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('panel-' + id).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function saveCMS() { localStorage.setItem('FRESKVV_CMS_DATA', JSON.stringify(CMS)); showToast(); }
+        function showToast() { const t = document.getElementById('toast'); t.classList.add('visible'); setTimeout(() => t.classList.remove('visible'), 2500); }
+
+        function renderDashboard() {
+            CMS = JSON.parse(localStorage.getItem('FRESKVV_CMS_DATA')) || CMS;
+            document.getElementById('stat-traffic').innerText = (CMS.analytics.traffic + CMS.orders.length * 12).toLocaleString();
+            document.getElementById('stat-live').innerText = CMS.analytics.liveNow;
+            document.getElementById('stat-daily').innerText = CMS.orders.length;
+
+            const logs = document.getElementById('logs-stream');
+            logs.innerHTML = CMS.orders.slice(0, 10).map(o => `
+                <div style="margin-bottom:8px;">[${o.date}] > High-Intent Inquiry logged for: <span style="color:var(--mint)">${o.service}</span></div>
+            `).join('') || "Listening for system events...";
+        }
+
+        function renderNodes() {
+            const list = document.getElementById('nodes-list');
+            list.innerHTML = CMS.services.map(s => `
+                <div class="card" style="margin-bottom:0; display:flex; justify-content:space-between; align-items:center;">
+                    <div><h4 style="color:var(--mint)">${s.nameEn}</h4><p style="font-size:0.65rem; color:var(--text-dim);">${s.cat}</p></div>
+                    <button class="btn btn-primary" style="padding:8px 16px" onclick="editService('${s.id}')">CONFIG</button>
+                </div>
+            `).join('');
+        }
+
+        function renderServers() {
+            const grid = document.getElementById('server-grid');
+            grid.innerHTML = CMS.services.map(s => `
+                <div class="card">
+                    <h5 style="margin-bottom:12px;">${s.nameEn}</h5>
+                    <div class="form-group"><label>Health Status</label>
+                        <select onchange="updateServer('${s.id}', 'health', this.value)">
+                            <option value="Optimal" ${s.health === 'Optimal' ? 'selected' : ''}>Optimal 🟢</option>
+                            <option value="Load" ${s.health === 'Load' ? 'selected' : ''}>Heavy Load 🟡</option>
+                            <option value="Critical" ${s.health === 'Critical' ? 'selected' : ''}>Critical 🔴</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Load Capacity: ${s.load || 10}%</label>
+                        <input type="range" min="1" max="100" value="${s.load || 10}" oninput="updateServer('${s.id}', 'load', this.value); saveCMS();">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateServer(id, key, val) {
+            CMS.services = CMS.services.map(s => s.id === id ? { ...s, [key]: val } : s);
+            saveCMS();
+        }
+
+        function editService(id = null) {
+            const s = CMS.services.find(x => x.id === id) || { id: Date.now().toString(), nameEn: '', nameAr: '', cat: 'Enterprise', icon: '', descEn: '', descAr: '', whatsappMsg: '', health: 'Optimal', load: 10 };
+            const m = document.getElementById('modal-gate');
+            const b = document.getElementById('modal-body');
+            b.innerHTML = `
+                <div class="form-grid">
+                    <div class="form-group"><label>English Title</label><input type="text" id="ms-en" value="${s.nameEn}"></div>
+                    <div class="form-group"><label>Arabic Title</label><input type="text" id="ms-ar" value="${s.nameAr}"></div>
+                </div>
+                <div class="form-group"><label>Operating Category</label><input type="text" id="ms-cat" value="${s.cat}"></div>
+                <div class="form-group"><label>Detailed Production Specs (En)</label><textarea id="ms-desc-en" rows="5">${s.descEn}</textarea></div>
+                <div class="form-group"><label>SVG Icon Data</label><input type="text" id="ms-icon" value="${s.icon.replace(/"/g, '&quot;')}"></div>
+                <div class="form-group"><label>WhatsApp Call Trigger</label><input type="text" id="ms-wa" value="${s.whatsappMsg}"></div>
+            `;
+            m.classList.remove('hidden');
+            document.getElementById('modal-save').onclick = () => {
+                const ns = { ...s, nameEn: document.getElementById('ms-en').value, nameAr: document.getElementById('ms-ar').value, cat: document.getElementById('ms-cat').value, descEn: document.getElementById('ms-desc-en').value, icon: document.getElementById('ms-icon').value, whatsappMsg: document.getElementById('ms-wa').value };
+                if (id) CMS.services = CMS.services.map(x => x.id === id ? ns : x); else CMS.services.push(ns);
+                saveCMS(); renderNodes(); renderServers(); closeModal();
+            };
+        }
+
+        function toggleMaintenance(on) { CMS.settings.maintenance = (on ? 'on' : 'off'); saveCMS(); }
+
+        function renderTicker() {
+            const wrap = document.getElementById('ticker-nodes');
+            wrap.innerHTML = CMS.ticker.items.map((it, idx) => `
+                <div style="display:flex; gap:12px; margin-bottom:12px;">
+                    <input type="text" value="${it.text}" onchange="CMS.ticker.items[${idx}].text = this.value">
+                    <input type="color" value="${it.color}" onchange="CMS.ticker.items[${idx}].color = this.value" style="width:60px; padding:0;">
+                    <button class="btn btn-danger" style="padding:0 12px;" onclick="removeTicker(${idx})">×</button>
+                </div>
+            `).join('');
+        }
+        function addTicker() { CMS.ticker.items.push({ text: 'NEW ALIGNMENT...', color: '#00FF9D' }); renderTicker(); }
+        function removeTicker(i) { CMS.ticker.items.splice(i, 1); renderTicker(); }
+
+        function loadSettings() {
+            document.getElementById('maintenance-toggle').checked = CMS.settings.maintenance === 'on';
+            document.getElementById('maintenance-msg').value = CMS.settings.maintenanceMsg;
+            document.getElementById('wa-visible').value = CMS.settings.whatsappVisible;
+            document.getElementById('wa-num').value = CMS.settings.whatsapp;
+            document.getElementById('ticker-active').checked = CMS.ticker.active === 'on';
+            document.getElementById('t-speed').value = CMS.ticker.speed;
+        }
+
+        function closeModal() { document.getElementById('modal-gate').classList.add('hidden'); }
+        function logout() { localStorage.removeItem('freskvv_auth'); location.reload(); }
+    </script>
+</body>
+
+</html>

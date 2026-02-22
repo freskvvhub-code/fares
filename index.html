@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freskvv Hub | The New Frontier of Digital Excellence</title>
+    <meta name="description"
+        content="Freskvv Hub - The new frontier of digital excellence. Providing a 360-degree internet ecosystem from ultra-fast connectivity to advanced AI and custom software engineering.">
+    <meta name="keywords"
+        content="Freskvv Hub, digital excellence, AI, blockchain, fiber internet, cybersecurity, software engineering">
+    <meta name="author" content="Freskvv Hub">
+    <meta property="og:title" content="Freskvv Hub | Digital Excellence Redefined">
+    <meta property="og:description"
+        content="Bridging the gap between imagination and reality with world-class connectivity and innovation.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0F172A">
+
+    <!-- SHIELD v1.0: Security Headers -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
+
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230F172A'/%3E%3Cpath d='M15 15 H40 V22 H22 V30 H38 V37 H22 V50' fill='none' stroke='%2300FF9D' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 30 L40 50 L50 30' fill='none' stroke='%2394A3B8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Particle Canvas Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Tech Ticker Bar -->
+    <div class="tech-ticker-bar" id="tech-ticker">
+        <div class="ticker-content" id="master-ticker">
+            <span class="ticker-item"><span class="ticker-label">Network Status:</span> <span class="ticker-value"
+                    id="status-val">Online</span></span>
+            <span class="ticker-item"><span class="ticker-label">Global Uptime:</span> <span class="ticker-value"
+                    id="uptime-val">99.9%</span></span>
+            <span class="ticker-item"><span class="ticker-label">Security Level:</span> <span class="ticker-value"
+                    id="security-val">Maximum</span></span>
+            <span class="ticker-item"><span class="ticker-label">Active Nodes:</span> <span class="ticker-value"
+                    id="nodes-val">1,420+</span></span>
+        </div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header id="main-header">
+        <nav class="nav-container">
+            <a href="#hero" class="logo" aria-label="Freskvv Hub Home">
+                <svg class="logo-icon" viewBox="0 0 380 60" xmlns="http://www.w3.org/2000/svg">
+                    <!-- FV Emblem (Mint Green) -->
+                    <path d="M20 12 H50 V20 H28 V30 H45 V38 H28 V55" fill="none" stroke="var(--mint)" stroke-width="7"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M35 30 L50 55 L65 30" fill="none" stroke="var(--mint)" stroke-width="7"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Bold Modern Text -->
+                    <text x="75" y="42" font-family="Montserrat, sans-serif" font-weight="900" font-size="28"
+                        fill="var(--white)" letter-spacing="1">FRESKVV</text>
+                    <text x="230" y="42" font-family="Montserrat, sans-serif" font-weight="900" font-size="28"
+                        fill="var(--mint)" letter-spacing="1">HUB</text>
+                </svg>
+            </a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" data-ar="الرئيسية" data-en="Home">Home</a></li>
+                <li><a href="#about" data-ar="من نحن" data-en="About Us">About Us</a></li>
+                <li><a href="#services" data-ar="خدماتنا" data-en="Services">Services</a></li>
+                <li><a href="#why-us" data-ar="لماذا نحن" data-en="Why Us">Why Us</a></li>
+                <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">Contact</a></li>
+
+                <li>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon-dark">🌙</span>
+                        <span class="theme-icon-light">☀️</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-text">AR</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-grid-animation"></div>
+        <div class="hero-content">
+            <div class="hero-badge animate-on-scroll">
+                <span class="badge-dot"></span>
+                <span data-ar="نُعيد تعريف المستقبل الرقمي" data-en="Redefining the Digital Future">Redefining the
+                    Digital Future</span>
+            </div>
+            <h1 class="hero-title animate-on-scroll">
+                <span class="title-line title-ar" data-cms-id="hero_title_ar">Freskvv Hub: آفاق جديدة من التميز
+                    الرقمي</span>
+                <span class="title-divider">|</span>
+                <span class="title-line title-en" data-cms-id="hero_title_en">Freskvv Hub: The New Frontier of Digital
+                    Excellence.</span>
+            </h1>
+            <p class="hero-subtitle animate-on-scroll" data-cms-id="hero_desc"
+                data-ar="نحن نسد الفجوة بين الخيال والواقع من خلال توفير نظام بيئي رقمي متكامل 360 درجة."
+                data-en="We bridge the gap between imagination and reality by providing a 360-degree digital ecosystem.">
+                We bridge the gap between imagination and reality by providing a 360-degree digital ecosystem.
+            </p>
+            <div class="hero-cta-group animate-on-scroll">
+                <a href="https://wa.me/201221640301?text=Hello%20Freskvv%20Hub,%20I%20am%20interested%20in%20getting%20started%20and%20would%20like%20to%20know%20more."
+                    class="btn btn-primary" data-ar="ابدأ الآن" data-en="Get Started">
+                    <span>Get Started</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 11-7.6-11.4 8.24 8.24 0 01 3.8.9l4.7-1.3z" />
+                        <path d="M12 7v10M8 12h8" />
+                    </svg>
+                </a>
+                <a href="#services" class="btn btn-secondary" data-ar="اكتشف خدماتنا" data-en="Explore Services">
+                    <span>Explore Services</span>
+                </a>
+            </div>
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="99.9">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label" data-ar="وقت التشغيل" data-en="Uptime">Uptime</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="500">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label" data-ar="عميل سعيد" data-en="Happy Clients">Happy Clients</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="24">0</span><span class="stat-suffix">/7</span>
+                    <span class="stat-label" data-ar="دعم فني" data-en="Support">Support</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span data-ar="اسحب للأسفل" data-en="Scroll Down">Scroll Down</span>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag" data-ar="من نحن" data-en="About Us">About Us</span>
+                <h2 class="section-title">
+                    <span data-cms-id="about_title" data-ar="مركز واحد.. حلول لا نهائية"
+                        data-en="One Hub... Infinite Solutions">One Hub...
+                        Infinite Solutions</span>
+                </h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content animate-on-scroll">
+                    <div class="about-legacy-card">
+                        <h3 class="about-card-title"><span data-ar="آفاق جديدة / New Frontier"
+                                data-en="New Frontier / آفاق جديدة">New Frontier / آفاق جديدة</span></h3>
+                        <p class="about-text" data-cms-id="about_desc"
+                            data-ar="Freskvv Hub: البوابة المتكاملة للحلول الرقمية والإنترنت فائق السرعة. نحن نسد الفجوة بين الخيال والواقع من خلال توفير نظام بيئي متكامل للإنترنت بنسبة 360 درجة — من الاتصال فائق السرعة إلى الذكاء الاصطناعي وهندسة البرمجيات المخصصة."
+                            data-en="Freskvv Hub: The comprehensive gateway for digital solutions and ultra-high-speed internet. We bridge the gap between imagination and reality by providing a 360-degree digital ecosystem—from ultra-fast connectivity to AI and custom software engineering.">
+                            Freskvv Hub: The comprehensive gateway for digital solutions and ultra-high-speed internet.
+                            We bridge the gap between imagination and reality by providing a 360-degree digital
+                            ecosystem—from ultra-fast connectivity to AI and custom software engineering.
+                        </p>
+                    </div>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 40 40" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                                    <circle cx="20" cy="20" r="15" />
+                                    <path d="M12 20h16M20 12v16" />
+                                    <circle cx="20" cy="20" r="4" fill="#00EEFF" opacity="0.3" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-ar="ابتكار مستمر" data-en="Continuous Innovation">Continuous Innovation</h4>
+                                <p data-ar="نواكب أحدث التقنيات" data-en="We stay ahead with the latest technologies">We
+                                    stay ahead with the latest technologies</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 40 40" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                                    <path d="M8 32L20 8l12 24H8z" />
+                                    <circle cx="20" cy="22" r="3" fill="#00EEFF" opacity="0.3" />
+                                    <line x1="20" y1="14" x2="20" y2="18" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-ar="أمان بلا حدود" data-en="Boundless Security">Boundless Security</h4>
+                                <p data-ar="حماية بيانات من الدرجة الأولى" data-en="Enterprise-grade data protection">
+                                    Enterprise-grade data protection</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 40 40" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                                    <path d="M20 5v30M5 20h30" />
+                                    <circle cx="20" cy="20" r="10" />
+                                    <circle cx="20" cy="20" r="16" stroke-dasharray="4 4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-ar="انتشار عالمي" data-en="Global Reach">Global Reach</h4>
+                                <p data-ar="خدمات بلا حدود جغرافية" data-en="Services without geographical boundaries">
+                                    Services without geographical boundaries</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual animate-on-scroll">
+                    <div class="about-orbit-container">
+                        <div class="orbit-ring ring-1"></div>
+                        <div class="orbit-ring ring-2"></div>
+                        <div class="orbit-ring ring-3"></div>
+                        <div class="orbit-center">
+                            <svg viewBox="0 0 60 60" fill="none">
+                                <path d="M15 15 H40 V22 H22 V30 H38 V37 H22 V50" fill="none" stroke="var(--mint)"
+                                    stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M30 30 L40 50 L50 30" fill="none" stroke="var(--silver-dim)" stroke-width="4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="orbit-node node-a"><span>API</span></div>
+                        <div class="orbit-node node-b"><span>AI</span></div>
+                        <div class="orbit-node node-c"><span>IoT</span></div>
+                        <div class="orbit-node node-d"><span>5G</span></div>
+                        <div class="orbit-node node-e"><span>VPN</span></div>
+                        <div class="orbit-node node-f"><span>DNS</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVICES SECTION (MEGA GRID) ============ -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag" data-ar="نظامنا البيئي" data-en="Our Ecosystem">Our Ecosystem</span>
+                <h2 class="section-title">
+                    <span data-ar="مركز واحد. كل الحلول. بلا حدود." data-en="One Hub. Every Solution. No Limits.">One
+                        Hub. Every Solution. No Limits.</span>
+                </h2>
+                <p class="section-subtitle"
+                    data-ar="نحن نقدم نظاماً بيئياً رقمياً كاملاً 360 درجة، يغطي كل شيء من اتصال الألياف الأساسي إلى حلول الذكاء الاصطناعي والبلوكتشين المتقدمة."
+                    data-en="We provide a 360-degree digital ecosystem, covering everything from basic fiber connectivity to advanced AI and Blockchain solutions.">
+                    We provide a 360-degree digital ecosystem, covering everything from basic fiber connectivity to
+                    advanced AI and Blockchain solutions.
+                </p>
+            </div>
+
+            <!-- FILTER TABS -->
+            <div class="service-filters animate-on-scroll" id="service-filters">
+                <button class="filter-tab active" data-filter="all" data-ar="الكل" data-en="All">All</button>
+                <button class="filter-tab" data-filter="internet" data-ar="الإنترنت"
+                    data-en="Internet">Internet</button>
+                <button class="filter-tab" data-filter="software" data-ar="البرمجيات" data-en="Software House">Software
+                    House</button>
+                <button class="filter-tab" data-filter="security" data-ar="الأمان" data-en="Security & Servers">Security
+                    & Servers</button>
+                <button class="filter-tab" data-filter="marketing" data-ar="التسويق"
+                    data-en="Marketing & Media">Marketing & Media</button>
+                <button class="filter-tab" data-filter="future" data-ar="تقنيات المستقبل" data-en="Future Tech">Future
+                    Tech</button>
+            </div>
+
+            <div class="bento-grid" id="services-grid">
+                <!-- === INTERNET SERVICES === -->
+                <div class="bento-card bento-large animate-on-scroll" data-category="internet">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="32" cy="32" r="8" />
+                            <circle cx="32" cy="32" r="16" stroke-dasharray="6 4" />
+                            <circle cx="32" cy="32" r="24" stroke-dasharray="4 6" opacity=".5" />
+                            <line x1="32" y1="8" x2="32" y2="2" />
+                            <line x1="32" y1="62" x2="32" y2="56" />
+                            <line x1="8" y1="32" x2="2" y2="32" />
+                            <line x1="62" y1="32" x2="56" y2="32" />
+                            <circle cx="32" cy="32" r="3" fill="#00EEFF" opacity=".4" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">شبكات الألياف الضوئية</span><span
+                            class="title-en">Fiber Optic Networks</span></h3>
+                    <p class="card-desc"
+                        data-ar="بنية تحتية متقدمة بالألياف الضوئية توفر سرعات تصل إلى 10 جيجابت لكل اتصال مع زمن استجابة شبه معدوم."
+                        data-en="Advanced fiber infrastructure delivering up to 10Gbps per connection with near-zero latency and 99.99% uptime.">
+                        Advanced fiber infrastructure delivering up to 10Gbps per connection with near-zero latency and
+                        99.99% uptime.</p>
+                    <div class="card-decoration">
+                        <div class="speed-lines"><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="internet">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M32 8v6" />
+                            <path d="M22 18l20 0" stroke-width="2" />
+                            <path d="M18 18l-6 20h40l-6-20" />
+                            <ellipse cx="32" cy="42" rx="20" ry="6" />
+                            <path d="M12 42v6c0 3.3 8.95 6 20 6s20-2.7 20-6v-6" opacity=".4" />
+                            <circle cx="32" cy="10" r="4" fill="#00EEFF" opacity=".3" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">إنترنت الأقمار الصناعية</span><span
+                            class="title-en">Satellite Internet</span></h3>
+                    <p class="card-desc" data-ar="اتصال عالمي عبر الأقمار الصناعية للمناطق النائية بسرعات فائقة."
+                        data-en="Global satellite connectivity for remote areas with high-speed broadband and worldwide coverage.">
+                        Global satellite connectivity for remote areas with high-speed broadband and worldwide coverage.
+                    </p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="internet">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="8" y="20" width="48" height="28" rx="4" />
+                            <path d="M20 20v-8h24v8" />
+                            <line x1="20" y1="34" x2="44" y2="34" stroke-width="2" />
+                            <circle cx="16" cy="40" r="2" fill="#00EEFF" opacity=".4" />
+                            <circle cx="24" cy="40" r="2" fill="#00EEFF" opacity=".4" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">خطوط أعمال مخصصة</span><span
+                            class="title-en">Dedicated Business Lines</span></h3>
+                    <p class="card-desc" data-ar="خطوط إنترنت مخصصة للشركات مع اتفاقيات SLA متميزة وعرض نطاق مضمون."
+                        data-en="Dedicated enterprise internet lines with premium SLAs and guaranteed bandwidth for mission-critical operations.">
+                        Dedicated enterprise internet lines with premium SLAs and guaranteed bandwidth for
+                        mission-critical operations.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="internet">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M12 16l20 6 20-6v32l-20 6-20-6z" />
+                            <path d="M32 22v32" opacity=".4" />
+                            <path d="M12 16l20 6 20-6" opacity=".3" />
+                            <circle cx="32" cy="38" r="4" />
+                            <path d="M28 38h-8M36 38h8" stroke-dasharray="2 2" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">شبكات VPN المتقدمة</span><span class="title-en">VPN
+                            Networking</span></h3>
+                    <p class="card-desc" data-ar="شبكات VPN مشفرة بالكامل تربط فروعك حول العالم بأمان تام واتصال سلس."
+                        data-en="Fully encrypted VPN networks connecting your global branches with seamless security and zero-trust architecture.">
+                        Fully encrypted VPN networks connecting your global branches with seamless security and
+                        zero-trust architecture.</p>
+                </div>
+                <!-- === SOFTWARE HOUSE === -->
+                <div class="bento-card bento-large animate-on-scroll" data-category="software">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="16" y="6" width="32" height="52" rx="6" />
+                            <circle cx="32" cy="50" r="3" />
+                            <line x1="24" y1="12" x2="40" y2="12" opacity=".4" />
+                            <rect x="22" y="18" width="20" height="24" rx="2" fill="#00EEFF" opacity=".08" />
+                            <path d="M28 26l-4 4 4 4" stroke-width="2" />
+                            <path d="M36 26l4 4-4 4" stroke-width="2" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">تطبيقات الموبايل (iOS/Android)</span><span
+                            class="title-en">Mobile Apps (iOS/Android)</span></h3>
+                    <p class="card-desc"
+                        data-ar="تطوير تطبيقات أصلية وهجينة بتجربة مستخدم استثنائية وأداء خارق لجميع المنصات."
+                        data-en="Native and cross-platform mobile app development with exceptional UX, blazing performance, and seamless deployment.">
+                        Native and cross-platform mobile app development with exceptional UX, blazing performance, and
+                        seamless deployment.</p>
+                    <div class="card-decoration">
+                        <div class="speed-lines"><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="software">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="6" y="10" width="52" height="36" rx="4" />
+                            <line x1="6" y1="18" x2="58" y2="18" opacity=".5" />
+                            <circle cx="12" cy="14" r="1.5" fill="#00EEFF" opacity=".6" />
+                            <circle cx="18" cy="14" r="1.5" fill="#00EEFF" opacity=".4" />
+                            <path d="M18 28l-6 6 6 6" stroke-width="2" />
+                            <path d="M38 28l6 6-6 6" stroke-width="2" />
+                            <line x1="30" y1="24" x2="26" y2="42" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">منصات ويب مخصصة</span><span class="title-en">Custom
+                            Web Platforms</span></h3>
+                    <p class="card-desc" data-ar="تصميم وتطوير مواقع ومنصات ويب مخصصة بأحدث التقنيات."
+                        data-en="Bespoke web platforms built with cutting-edge frameworks for maximum scalability and user engagement.">
+                        Bespoke web platforms built with cutting-edge frameworks for maximum scalability and user
+                        engagement.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="software">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="32" cy="24" r="10" />
+                            <circle cx="32" cy="24" r="4" fill="#00EEFF" opacity=".2" />
+                            <path d="M20 40c0-4 5.4-8 12-8s12 4 12 8" />
+                            <path d="M14 50h36" stroke-dasharray="4 3" />
+                            <circle cx="18" cy="32" r="3" opacity=".4" />
+                            <circle cx="46" cy="32" r="3" opacity=".4" />
+                            <line x1="21" y1="32" x2="29" y2="28" opacity=".3" />
+                            <line x1="43" y1="32" x2="35" y2="28" opacity=".3" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">تكامل الذكاء الاصطناعي</span><span class="title-en">AI
+                            Integration</span></h3>
+                    <p class="card-desc" data-ar="دمج نماذج GPT والذكاء الاصطناعي المخصصة في أعمالك لأتمتة العمليات."
+                        data-en="Custom GPT models and AI integration to automate workflows, enhance decision-making, and drive innovation.">
+                        Custom GPT models and AI integration to automate workflows, enhance decision-making, and drive
+                        innovation.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="software">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="10" y="10" width="44" height="44" rx="8" />
+                            <rect x="18" y="18" width="12" height="8" rx="2" fill="#00EEFF" opacity=".15" />
+                            <rect x="34" y="18" width="12" height="8" rx="2" fill="#00EEFF" opacity=".1" />
+                            <rect x="18" y="30" width="28" height="6" rx="2" fill="#00EEFF" opacity=".08" />
+                            <rect x="18" y="40" width="16" height="6" rx="2" fill="#00EEFF" opacity=".06" />
+                            <circle cx="44" cy="43" r="3" fill="#00EEFF" opacity=".2" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">تصميم UI/UX</span><span class="title-en">UI/UX
+                            Design</span></h3>
+                    <p class="card-desc" data-ar="تصميم واجهات مستخدم مذهلة وتجارب رقمية سلسة تُحول الزوار إلى عملاء."
+                        data-en="Stunning interface design and seamless digital experiences that convert visitors into loyal customers.">
+                        Stunning interface design and seamless digital experiences that convert visitors into loyal
+                        customers.</p>
+                </div>
+                <!-- === SECURITY & SERVERS === -->
+                <div class="bento-card bento-large animate-on-scroll" data-category="security">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M32 4L8 16v16c0 14.4 10.24 27.84 24 32 13.76-4.16 24-17.6 24-32V16L32 4z" />
+                            <path d="M32 12L14 22v12c0 11 7.8 21.3 18 24.5 10.2-3.2 18-13.5 18-24.5V22L32 12z"
+                                opacity=".3" fill="#00EEFF" />
+                            <path d="M24 32l6 6 12-12" stroke-width="2.5" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">تدقيق الأمن السيبراني</span><span
+                            class="title-en">Cybersecurity Audits</span></h3>
+                    <p class="card-desc" data-ar="فحص أمني شامل واختبار اختراق بمعايير عسكرية لكشف وسد كل الثغرات."
+                        data-en="Military-grade penetration testing and comprehensive security audits to identify and eliminate every vulnerability.">
+                        Military-grade penetration testing and comprehensive security audits to identify and eliminate
+                        every vulnerability.</p>
+                    <div class="card-decoration">
+                        <div class="cloud-dots">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="security">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="32" cy="32" r="24" stroke-dasharray="8 4" />
+                            <circle cx="32" cy="32" r="14" />
+                            <circle cx="32" cy="32" r="5" fill="#00EEFF" opacity=".2" />
+                            <path d="M32 8v10M32 46v10M8 32h10M46 32h10" opacity=".5" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">حماية DDoS</span><span class="title-en">DDoS
+                            Protection</span></h3>
+                    <p class="card-desc" data-ar="حماية متقدمة ضد هجمات DDoS بقدرة امتصاص تتجاوز 10 تيرابت في الثانية."
+                        data-en="Advanced DDoS mitigation with 10+ Tbps absorption capacity and real-time threat intelligence.">
+                        Advanced DDoS mitigation with 10+ Tbps absorption capacity and real-time threat intelligence.
+                    </p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="security">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="12" y="14" width="40" height="36" rx="4" />
+                            <line x1="12" y1="26" x2="52" y2="26" opacity=".3" />
+                            <circle cx="20" cy="34" r="2" fill="#00EEFF" opacity=".4" />
+                            <circle cx="20" cy="42" r="2" fill="#00EEFF" opacity=".4" />
+                            <line x1="26" y1="34" x2="44" y2="34" opacity=".3" />
+                            <line x1="26" y1="42" x2="40" y2="42" opacity=".3" />
+                            <path d="M22 14v-4h20v4" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">استضافة خوادم مخصصة</span><span
+                            class="title-en">Dedicated Server Hosting</span></h3>
+                    <p class="card-desc"
+                        data-ar="خوادم مخصصة بمعالجات فائقة وتخزين SSD مع إدارة كاملة وضمان تشغيل 99.99%."
+                        data-en="Bare metal dedicated servers with enterprise CPUs, NVMe storage, and 99.99% uptime SLA.">
+                        Bare metal dedicated servers with enterprise CPUs, NVMe storage, and 99.99% uptime SLA.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="security">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M48 42H16a12 12 0 01-1.2-23.96A16 16 0 0144.8 22 10 10 0 0148 42z" />
+                            <path d="M48 42H16a12 12 0 01-1.2-23.96A16 16 0 0144.8 22 10 10 0 0148 42z" fill="#00EEFF"
+                                opacity=".1" />
+                            <path d="M28 48l-8 8M36 48l8 8" stroke-width="2" />
+                            <circle cx="20" cy="56" r="3" fill="#00EEFF" opacity=".2" />
+                            <circle cx="44" cy="56" r="3" fill="#00EEFF" opacity=".2" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">الترحيل السحابي</span><span class="title-en">Cloud
+                            Migration</span></h3>
+                    <p class="card-desc" data-ar="ترحيل سلس وآمن للبنية التحتية الخاصة بك إلى السحابة مع صفر توقف."
+                        data-en="Seamless, zero-downtime cloud migration with full infrastructure assessment and optimization.">
+                        Seamless, zero-downtime cloud migration with full infrastructure assessment and optimization.
+                    </p>
+                </div>
+                <!-- === MARKETING & MEDIA === -->
+                <div class="bento-card bento-large animate-on-scroll" data-category="marketing">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="8" y="8" width="48" height="48" rx="8" />
+                            <path d="M16 44l8-12 8 8 8-16 8 12" stroke-width="2" />
+                            <circle cx="48" cy="36" r="2" fill="#00EEFF" opacity=".4" />
+                            <path d="M44 16l6 0 0 6" stroke-width="2" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">هيمنة محركات البحث SEO</span><span
+                            class="title-en">SEO Domination</span></h3>
+                    <p class="card-desc"
+                        data-ar="استراتيجيات SEO متقدمة تضع موقعك في صدارة نتائج البحث وتضاعف حركة المرور العضوية."
+                        data-en="Advanced SEO strategies that dominate search rankings and exponentially multiply your organic traffic.">
+                        Advanced SEO strategies that dominate search rankings and exponentially multiply your organic
+                        traffic.</p>
+                    <div class="card-decoration">
+                        <div class="speed-lines"><span></span><span></span><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="marketing">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="32" cy="32" r="22" />
+                            <circle cx="32" cy="32" r="8" fill="#00EEFF" opacity=".1" />
+                            <path d="M32 10v6M32 48v6M10 32h6M48 32h6" />
+                            <circle cx="22" cy="16" r="3" opacity=".5" />
+                            <circle cx="44" cy="18" r="2" opacity=".4" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">إدارة وسائل التواصل</span><span
+                            class="title-en">Social Media Management</span></h3>
+                    <p class="card-desc" data-ar="إدارة شاملة لحساباتك على منصات التواصل مع محتوى إبداعي يجذب الجمهور."
+                        data-en="Full-scale social media management with engaging content strategy and data-driven audience growth.">
+                        Full-scale social media management with engaging content strategy and data-driven audience
+                        growth.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="marketing">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M10 16l22 12-22 12z" fill="#00EEFF" opacity=".15" />
+                            <path d="M10 16l22 12-22 12z" />
+                            <rect x="38" y="20" width="18" height="24" rx="3" opacity=".5" />
+                            <circle cx="47" cy="32" r="4" opacity=".3" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">إنتاج الفيديو</span><span class="title-en">Video
+                            Production</span></h3>
+                    <p class="card-desc"
+                        data-ar="إنتاج فيديو احترافي بجودة سينمائية من الموشن جرافيك إلى الأفلام الوثائقية."
+                        data-en="Cinematic-quality video production from motion graphics and commercials to full documentary filmmaking.">
+                        Cinematic-quality video production from motion graphics and commercials to full documentary
+                        filmmaking.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="marketing">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="32" cy="28" r="16" />
+                            <path d="M24 28l4 4 8-8" stroke-width="2" />
+                            <path d="M16 48h32" stroke-width="2" />
+                            <path d="M20 48v6h24v-6" opacity=".4" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">بناء العلامة التجارية</span><span
+                            class="title-en">Professional Branding</span></h3>
+                    <p class="card-desc" data-ar="بناء هوية بصرية متكاملة تميز علامتك التجارية وتترك انطباعاً لا يُنسى."
+                        data-en="Complete brand identity development from logo design to comprehensive brand guidelines and collateral.">
+                        Complete brand identity development from logo design to comprehensive brand guidelines and
+                        collateral.</p>
+                </div>
+                <!-- === FUTURE TECH === -->
+                <div class="bento-card bento-large animate-on-scroll" data-category="future">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="8" y="12" width="16" height="16" rx="2" />
+                            <rect x="24" y="28" width="16" height="16" rx="2" />
+                            <rect x="40" y="12" width="16" height="16" rx="2" />
+                            <rect x="8" y="36" width="16" height="16" rx="2" opacity=".4" />
+                            <path d="M24 20h16M32 28v-8M16 36v-8" opacity=".5" />
+                            <circle cx="48" cy="44" r="6" stroke-dasharray="3 3" opacity=".4" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">تطوير البلوكتشين</span><span
+                            class="title-en">Blockchain Development</span></h3>
+                    <p class="card-desc"
+                        data-ar="تطوير العقود الذكية وحلول البلوكتشين اللامركزية للتمويل والأعمال المبتكرة."
+                        data-en="Smart contract development and decentralized blockchain solutions for DeFi, NFTs, and enterprise applications.">
+                        Smart contract development and decentralized blockchain solutions for DeFi, NFTs, and enterprise
+                        applications.</p>
+                    <div class="card-decoration">
+                        <div class="cloud-dots">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="future">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="32" cy="20" r="6" />
+                            <circle cx="16" cy="44" r="5" opacity=".6" />
+                            <circle cx="48" cy="44" r="5" opacity=".6" />
+                            <circle cx="32" cy="52" r="4" opacity=".4" />
+                            <line x1="32" y1="26" x2="16" y2="39" opacity=".3" />
+                            <line x1="32" y1="26" x2="48" y2="39" opacity=".3" />
+                            <line x1="16" y1="44" x2="48" y2="44" opacity=".2" />
+                            <line x1="32" y1="48" x2="32" y2="52" opacity=".3" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">أنظمة IoT الذكية</span><span class="title-en">IoT
+                            Smart Systems</span></h3>
+                    <p class="card-desc" data-ar="حلول المدن الذكية والأتمتة الصناعية مع أجهزة IoT متصلة بالسحابة."
+                        data-en="Smart city solutions and industrial IoT automation with cloud-connected sensors and AI-driven analytics.">
+                        Smart city solutions and industrial IoT automation with cloud-connected sensors and AI-driven
+                        analytics.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="future">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M16 16h32v32H16z" rx="4" opacity=".3" />
+                            <path d="M8 24h48v24H8z" rx="4" />
+                            <circle cx="32" cy="36" r="8" fill="#00EEFF" opacity=".1" />
+                            <path d="M28 36l4-6 4 6" stroke-width="2" />
+                            <circle cx="20" cy="20" r="2" fill="#00EEFF" opacity=".3" />
+                            <circle cx="44" cy="20" r="2" fill="#00EEFF" opacity=".3" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">حلول الميتافيرس</span><span class="title-en">Metaverse
+                            Solutions</span></h3>
+                    <p class="card-desc" data-ar="تطوير عوالم VR/AR غامرة وتجارب ميتافيرس تفاعلية للأعمال والترفيه."
+                        data-en="Immersive VR/AR metaverse development for virtual commerce, training environments, and entertainment.">
+                        Immersive VR/AR metaverse development for virtual commerce, training environments, and
+                        entertainment.</p>
+                </div>
+                <div class="bento-card animate-on-scroll" data-category="future">
+                    <div class="card-glow"></div>
+                    <div class="card-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="14" y="14" width="36" height="36" rx="6" />
+                            <path d="M26 32h12" stroke-width="2" />
+                            <path d="M32 26v12" stroke-width="2" />
+                            <circle cx="32" cy="32" r="14" stroke-dasharray="4 4" opacity=".4" />
+                            <path d="M20 20l4 4M44 20l-4 4M20 44l4-4M44 44l-4-4" opacity=".5" />
+                        </svg></div>
+                    <h3 class="card-title"><span class="title-ar">استعادة البيانات</span><span class="title-en">Data
+                            Recovery</span></h3>
+                    <p class="card-desc" data-ar="خدمات استعادة البيانات المتقدمة والتحليل الجنائي الرقمي لحماية أصولك."
+                        data-en="Advanced data recovery and digital forensic analysis to protect and restore your critical digital assets.">
+                        Advanced data recovery and digital forensic analysis to protect and restore your critical
+                        digital assets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ WHY US SECTION ============ -->
+    <section id="why-us" class="why-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag" data-ar="مميزاتنا" data-en="Our Edge">Our Edge</span>
+                <h2 class="section-title">
+                    <span data-ar="لماذا تختار Freskvv Hub؟" data-en="Why Choose Freskvv Hub?">Why Choose Freskvv
+                        Hub?</span>
+                </h2>
+            </div>
+            <div class="why-grid">
+                <!-- Uptime -->
+                <div class="why-card animate-on-scroll" id="why-uptime">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="24" cy="24" r="20" />
+                            <path d="M24 12v12l8 8" stroke-width="2" />
+                            <circle cx="24" cy="24" r="3" fill="#00EEFF" opacity="0.3" />
+                        </svg>
+                    </div>
+                    <div class="why-percent">99.9%</div>
+                    <h4 data-ar="ضمان وقت التشغيل" data-en="Uptime Guarantee">Uptime Guarantee</h4>
+                </div>
+                <!-- Support -->
+                <div class="why-card animate-on-scroll" id="why-support">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <circle cx="24" cy="24" r="20" />
+                            <circle cx="24" cy="24" r="12" />
+                            <circle cx="24" cy="24" r="4" fill="#00EEFF" opacity="0.3" />
+                            <path d="M24 4v4M24 40v4M4 24h4M40 24h4" />
+                        </svg>
+                    </div>
+                    <div class="why-percent">24/7</div>
+                    <h4 data-ar="دعم فني متخصص" data-en="Expert Support">Expert Support</h4>
+                </div>
+                <!-- Performance -->
+                <div class="why-card animate-on-scroll" id="why-performance">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M8 40l8-16 8 8 8-20 8 12" />
+                            <path d="M40 24l4 0 0-4" />
+                            <circle cx="8" cy="40" r="2" fill="#00EEFF" opacity="0.3" />
+                            <circle cx="40" cy="24" r="2" fill="#00EEFF" opacity="0.3" />
+                        </svg>
+                    </div>
+                    <div class="why-percent">⚡</div>
+                    <h4 data-ar="أداء فائق السرعة" data-en="Lightning-Fast Performance">Lightning-Fast Performance</h4>
+                </div>
+                <!-- Custom Solutions -->
+                <div class="why-card animate-on-scroll" id="why-custom">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <path d="M24 4l4 8h8l-6 6 2 8-8-4-8 4 2-8-6-6h8z" />
+                            <circle cx="24" cy="18" r="3" fill="#00EEFF" opacity="0.2" />
+                            <circle cx="24" cy="36" r="8" stroke-dasharray="4 3" />
+                        </svg>
+                    </div>
+                    <div class="why-percent">∞</div>
+                    <h4 data-ar="حلول مخصصة" data-en="Customized Solutions">Customized Solutions</h4>
+                </div>
+                <!-- Data Security -->
+                <div class="why-card animate-on-scroll" id="why-security">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                            <rect x="12" y="20" width="24" height="20" rx="3" />
+                            <rect x="12" y="20" width="24" height="20" rx="3" fill="#00EEFF" opacity="0.1" />
+                            <path d="M18 20V14a6 6 0 0112 0v6" />
+                            <circle cx="24" cy="32" r="3" fill="#00EEFF" opacity="0.4" />
+                            <line x1="24" y1="35" x2="24" y2="38" />
+                        </svg>
+                    </div>
+                    <div class="why-percent">🔒</div>
+                    <h4 data-ar="أمان البيانات" data-en="Data Security">Data Security</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag" data-ar="تواصل معنا" data-en="Contact Us">Contact Us</span>
+                <h2 class="section-title">
+                    <span data-ar="تواصل معنا" data-en="Get in Touch">Get in Touch</span>
+                </h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 data-ar="اتصل بنا" data-en="Call Us">Call Us</h4>
+                            <p>+20 122 164 0301</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00EEFF" stroke-width="1.5">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 data-ar="راسلنا" data-en="Email Us">Email Us</h4>
+                            <p>info@freskvvhub.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00FF9D" stroke-width="1.5">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 data-ar="موقعنا" data-en="Location">Location</h4>
+                            <p data-ar="العراق" data-en="Iraq">Iraq</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#00FF9D" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 data-ar="إنستغرام" data-en="Instagram">Instagram</h4>
+                            <p><a href="https://instagram.com/freskvvhub" target="_blank"
+                                    style="color: inherit; text-decoration: none;">@freskvvhub</a></p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form animate-on-scroll" id="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" data-ar="الاسم" data-en="Name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-ar="البريد الإلكتروني" data-en="Email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" data-ar="الموضوع" data-en="Subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required placeholder="">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" data-ar="الرسالة" data-en="Message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder=""></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit" data-ar="إرسال الرسالة"
+                        data-en="Send Message">
+                        <span>Send Message</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13" />
+                            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <a href="#hero">
+                        <svg class="logo-icon footer-logo" viewBox="0 0 380 60" xmlns="http://www.w3.org/2000/svg"
+                            style="height: 40px; margin-bottom: 20px;">
+                            <path d="M20 12 H50 V20 H28 V30 H45 V38 H28 V55" fill="none" stroke="var(--mint)"
+                                stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M35 30 L50 55 L65 30" fill="none" stroke="var(--mint)" stroke-width="7"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <text x="75" y="42" font-family="Montserrat, sans-serif" font-weight="900" font-size="28"
+                                fill="var(--white)" letter-spacing="1">FRESKVV</text>
+                            <text x="230" y="42" font-family="Montserrat, sans-serif" font-weight="900" font-size="28"
+                                fill="var(--mint)" letter-spacing="1">HUB</text>
+                        </svg>
+                    </a>
+                    <p class="footer-tagline" data-ar="آفاق جديدة من التميز الرقمي"
+                        data-en="The New Frontier of Digital Excellence">The New Frontier of Digital Excellence
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h4 data-ar="روابط سريعة" data-en="Quick Links">Quick Links</h4>
+                    <ul>
+                        <li><a href="#about" data-ar="من نحن" data-en="About Us">About Us</a></li>
+                        <li><a href="#services" data-ar="خدماتنا" data-en="Services">Services</a></li>
+                        <li><a href="#why-us" data-ar="لماذا نحن" data-en="Why Us">Why Us</a></li>
+                        <li><a href="#contact" data-ar="تواصل معنا" data-en="Contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 data-ar="خدماتنا" data-en="Services">Services</h4>
+                    <ul>
+                        <li><a href="#service-connectivity" data-ar="الإنترنت والشبكات"
+                                data-en="Internet & Networks">Internet & Networks</a></li>
+                        <li><a href="#service-development" data-ar="تطوير الويب" data-en="Web Development">Web
+                                Development</a></li>
+                        <li><a href="#service-security" data-ar="الأمن السيبراني"
+                                data-en="Cybersecurity">Cybersecurity</a></li>
+                        <li><a href="#service-cloud" data-ar="حلول السحابة" data-en="Cloud Solutions">Cloud
+                                Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4 data-ar="تابعنا" data-en="Follow Us">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="https://instagram.com/freskvvhub" id="ig-link-footer" class="social-icon prominent"
+                            aria-label="Instagram" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="5" />
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/201221640301" class="social-icon prominent" aria-label="WhatsApp"
+                            target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 11-7.6-11.4 8.24 8.24 0 01 3.8.9l4.7-1.3z" />
+                                <path d="M12 7v10M8 12h8" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Freskvv Hub. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">All
+                        rights
+                        reserved.</span></p>
+                <div class="footer-bottom-links">
+                    <a href="#" data-ar="سياسة الخصوصية" data-en="Privacy Policy">Privacy Policy</a>
+                    <a href="#" data-ar="الشروط والأحكام" data-en="Terms of Service">Terms of Service</a>
+                    <a href="admin.html" style="opacity: 0.5; font-size: 0.7rem; letter-spacing: 1px;">Admin Portal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201221640301?text=Hello%20Freskvv%20Hub,%20I%20am%20interested%20in%20your%20services%20and%20would%20like%20to%20know%20more."
+        class="floating-whatsapp" target="_blank" aria-label="Contact us on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 11-7.6-11.4 8.24 8.24 0 01 3.8.9l4.7-1.3z" />
+            <path d="M12 7v10M8 12h8" />
+        </svg>
+    </a>
+
+    <div id="service-modal" class="modal">
+        <div class="modal-content glass">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="modal-icon-container"></div>
+                <h2 id="modal-title">Service Title</h2>
+                <p id="modal-description">Detailed description goes here.</p>
+                <ul id="modal-benefits">
+                    <!-- Benefits will be injected here -->
+                </ul>
+                <a href="#" id="modal-cta" class="btn btn-primary">
+                    <span data-ar="اطلب الآن" data-en="Order Now">Order Now</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 11-7.6-11.4 8.24 8.24 0 01 3.8.9l4.7-1.3z" />
+                        <path d="M12 7v10M8 12h8" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
